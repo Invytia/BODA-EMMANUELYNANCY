@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boda de Emanuel y Nancy</title>
-<meta property="og:title" content="Emanuel & Nancy · 7 de febrero de 2027">
+<title>Boda de Emmanuel y Nancy</title>
+<meta property="og:title" content="Emmanuel & Nancy · 7 de febrero de 2027">
 <meta property="og:image" content="assets/1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +41,10 @@ section{padding:110px 0}
 .ph{overflow:hidden;position:relative}
 .ph img{width:100%;height:auto;transform:scale(1.18);transition:transform 2.2s var(--ease)}
 .ph.in img{transform:scale(1)}
+/* Foto del anillo: zoom 25%. Para centrar el anillo ajusten --ring (horizontal vertical) */
+.ph.ring{--ring:50% 50%}
+.ph.ring img{transform-origin:var(--ring);transform:scale(1.45)}
+.ph.ring.in img{transform:scale(1.25)}
 .ph::after{content:"";position:absolute;inset:0;background:var(--w);transform-origin:top;transition:transform 1.2s var(--ease)}
 .dark .ph::after{background:var(--k)}
 .ph.in::after{transform:scaleY(0)}
@@ -61,7 +65,7 @@ section{padding:110px 0}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.5) 50%,rgba(0,0,0,.78))}
 .hero-in{position:relative;z-index:2;padding:24px}
 .hero .sans{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.names{font-size:clamp(3.2rem,14vw,7.5rem);font-weight:300;letter-spacing:.01em;margin:22px 0;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.names{font-size:clamp(3.2rem,13vw,7.5rem);font-weight:300;letter-spacing:.01em;margin:22px 0;text-shadow:0 2px 30px rgba(0,0,0,.55)}
 .names .amp{display:block;font-style:italic;font-size:.45em;margin:-.05em 0;color:var(--l)}
 .hero-date{font-size:1.5rem;font-style:italic;text-shadow:0 1px 14px rgba(0,0,0,.7)}
 .scroll{position:absolute;bottom:28px;left:50%;z-index:2;width:1px;height:60px;background:linear-gradient(#fff,transparent);animation:sc 2.2s infinite}
@@ -101,17 +105,8 @@ section{padding:110px 0}
 .chips{display:flex;justify-content:center;gap:14px;margin:30px 0 8px}
 .chips i{width:36px;height:36px;border-radius:50%;border:1px solid #b9ab8d;position:relative;overflow:hidden}
 .chips i::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:1px;background:#8b1d2c;transform:rotate(-45deg)}
-.pal{display:flex;justify-content:center;gap:14px;margin:18px 0}
-.pal i{width:36px;height:36px;border-radius:50%;border:1px solid #b9ab8d}
 .strict{font:500 .78rem var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-top:26px;line-height:2}
 .soft{font:500 .78rem var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-top:30px;line-height:2;color:var(--g)}
-
-.acct{border:1px solid var(--l);padding:34px 24px;margin-top:34px;text-align:center}
-.acct .bank{font:500 .8rem var(--sans);letter-spacing:.28em;text-transform:uppercase}
-.acct .holder{font-size:1.7rem;margin:6px 0 20px}
-.acct .lbl2{font:400 .66rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--g);margin-top:16px}
-.acct .num{font:400 1.45rem var(--sans);letter-spacing:.08em;word-break:break-all;margin:2px 0 14px}
-.cp{padding:10px 20px;font-size:.62rem}
 
 .sp{margin:34px auto;border-radius:12px;overflow:hidden;max-width:560px}
 .qr{width:150px;margin:26px auto;padding:8px;background:#fff;border:1px solid var(--l)}
@@ -136,7 +131,7 @@ footer p{font:400 .6rem var(--sans);letter-spacing:.5em;text-transform:uppercase
 #lb button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
 main{visibility:hidden;overflow-x:clip;max-width:100%}main.on{visibility:visible}
 section,.hero,footer{overflow-x:clip}
-@media(max-width:560px){section{padding:80px 0}.acct .num{font-size:1.1rem}}
+@media(max-width:560px){section{padding:80px 0}}
 @media(max-width:700px){.rv,.rv.left{transform:translateY(24px);filter:none}.rv.in{transform:none}.ch{filter:none}.hero-bg{animation:none;inset:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv,.ch{opacity:1;transform:none;filter:none}.ph::after{display:none}.ph img{transform:none}}
 </style>
@@ -158,7 +153,7 @@ section,.hero,footer{overflow-x:clip}
   <div class="hero-bg"></div>
   <div class="hero-in">
     <p class="sans rv" style="--d:.2s" data-hero>Nos casamos</p>
-    <h1 class="names" id="names" aria-label="Emanuel y Nancy"></h1>
+    <h1 class="names" id="names" aria-label="Emmanuel y Nancy"></h1>
     <p class="hero-date rv" style="--d:1.6s" data-hero>7 de febrero de 2027</p>
   </div>
   <div class="scroll"></div>
@@ -176,7 +171,7 @@ section,.hero,footer{overflow-x:clip}
   </div>
 </section>
 
-<div class="ph full rv zoom" style="filter:none"><img src="assets/2.jpg" alt="Emanuel y Nancy"></div>
+<div class="ph full rv zoom" style="filter:none"><img src="assets/2.jpg" alt="Emmanuel y Nancy"></div>
 
 <section class="dark">
   <div class="wrap">
@@ -202,25 +197,25 @@ section,.hero,footer{overflow-x:clip}
     <div class="venue rv">
       <i class="fa-solid fa-church" style="font-size:1.6rem"></i>
       <p class="sans" style="margin-top:12px">Ceremonia religiosa y recepción</p>
-      <!-- TODO: reemplaza con el nombre del nuevo lugar (aquí, en el mapa, en el .ics y en el título del mapa) -->
-      <h3>NOMBRE DEL NUEVO LUGAR</h3>
-      <p class="time">Recepción 2:00 p.m. · Ceremonia 2:30 p.m.</p>
-      <iframe class="map" loading="lazy" allowfullscreen title="Mapa del lugar del evento" src="https://maps.google.com/maps?q=NOMBRE+DEL+NUEVO+LUGAR&output=embed"></iframe>
-      <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/mZLmoBJ14DNoY45D7?g_st=iw"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+      <!-- Si tienen el nombre del lugar, cámbienlo aquí -->
+      <h3>Nuestra celebración</h3>
+      <p class="time">Recepción 3:00 p.m. · Ceremonia 3:30 p.m.</p>
+      <iframe class="map" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Mapa del lugar del evento" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3764.4661361582043!2d-99.11082792478756!3d19.348958981913118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDIwJzU2LjMiTiA5OcKwMDYnMjkuNyJX!5e0!3m2!1ses-419!2smx!4v1798662047529!5m2!1ses-419!2smx"></iframe>
+      <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Q5S7poeo4Dtgjjn47"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
     </div>
   </div>
 </section>
 
-<div class="ph full rv zoom" style="filter:none"><img src="assets/3.jpg" alt=""></div>
+<div class="ph full ring rv zoom" style="filter:none"><img src="assets/3.jpg" alt="Emmanuel y Nancy con el anillo"></div>
 
 <section class="dark">
   <div class="wrap">
     <h2 class="rv">Itinerario</h2>
     <div class="tl rv" id="tl">
-      <div class="it"><span class="ic"><i class="fa-solid fa-champagne-glasses"></i></span><div class="t">14:00</div><div class="e">Recepción</div></div>
-      <div class="it"><span class="ic"><i class="fa-solid fa-church"></i></span><div class="t">14:30</div><div class="e">Ceremonia</div></div>
-      <div class="it"><span class="ic"><i class="fa-solid fa-utensils"></i></span><div class="t">15:00</div><div class="e">Banquete</div></div>
-      <div class="it"><span class="ic"><i class="fa-solid fa-music"></i></span><div class="t">16:30</div><div class="e">Música y celebración</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-champagne-glasses"></i></span><div class="t">15:00</div><div class="e">Recepción</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-church"></i></span><div class="t">15:30</div><div class="e">Ceremonia</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-utensils"></i></span><div class="t">16:00</div><div class="e">Banquete</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-music"></i></span><div class="t">19:30</div><div class="e">Música y celebración</div></div>
     </div>
   </div>
 </section>
@@ -237,27 +232,21 @@ section,.hero,footer{overflow-x:clip}
     <div class="chips rv"><i style="background:#fff"></i><i style="background:#eadfc8"></i><i style="background:#c4c4c4"></i><i style="background:#f4ebe6"></i></div>
     <p class="strict rv">Blanco · Beige · Plateado · Tonos pastel similares al blanco</p>
     <p class="soft rv">Sin colores fosforescentes ni demasiado brillantes.<br>Te pedimos elegir colores lisos y tenues.</p>
-    <p class="rv" style="margin-top:26px;font-size:1.2rem;color:#5a3a3a">Nuestra paleta: blanco crema, vino y toques de verde olivo.</p>
-    <div class="pal rv"><i style="background:#f3ead7"></i><i style="background:#6b1e33"></i><i style="background:#6e6f3c"></i></div>
+    <div class="rule rv"></div>
+    <h2 class="rv">Solo adultos</h2>
+    <p class="rv" style="margin-top:16px">Con mucho cariño, te contamos que nuestra boda será un evento exclusivo para adultos, sin niños. ¡Gracias por tu comprensión!</p>
   </div>
 </section>
 
 <section class="dark">
   <div class="wrap">
-    <i class="fa-regular fa-envelope rv" style="font-size:1.8rem"></i>
-    <p class="sans rv" style="margin-top:14px">Aportación</p>
-    <h2 class="rv" style="margin-top:10px">Un detalle de cariño</h2>
+    <i class="fa-solid fa-gift rv" style="font-size:1.8rem"></i>
+    <h2 class="rv" style="margin-top:14px">Mesa de regalos</h2>
     <div class="rule rv"></div>
     <p class="rv">Lo más valioso para nosotros es que nos acompañes en este día tan especial.</p>
-    <p class="rv" style="margin-top:18px">Si además deseas obsequiarnos un detalle para comenzar esta nueva etapa, puedes hacerlo con una transferencia a la cuenta que compartimos aquí.</p>
-    <p class="quote rv" style="margin-top:22px;color:var(--l)">Gracias por ayudarnos a construir nuestro hogar y los sueños que comenzamos juntos.</p>
-    <div class="acct rv" style="border-color:#6a3345">
-      <p class="bank">Transferencia bancaria</p>
-      <p class="holder">Emmanuel López Villegas</p>
-      <p class="lbl2" style="color:var(--l)">CLABE interbancaria</p>
-      <p class="num" id="clabe">638180000145573768</p>
-      <button class="btn cp" onclick="copyTxt('clabe',this)"><i class="fa-regular fa-copy"></i> Copiar CLABE</button>
-    </div>
+    <p class="rv" style="margin-top:18px">Si además deseas obsequiarnos un detalle, preparamos una mesa de regalos. Los artículos son solo ideas y sugerencias: puedes tomarlos como referencia, sin necesidad de elegir alguno de ellos.</p>
+    <p class="quote rv" style="margin:22px 0 34px;color:var(--l)">Gracias por ayudarnos a construir nuestro hogar y los sueños que comenzamos juntos.</p>
+    <a class="btn rv" target="_blank" rel="noopener" href="https://www.amazon.com.mx/wedding/guest-view/Z6QPZHNVRB5S"><i class="fa-brands fa-amazon"></i> Ver mesa de regalos</a>
   </div>
 </section>
 
@@ -279,7 +268,7 @@ section,.hero,footer{overflow-x:clip}
 </section>
 
 <section class="dark" style="padding-top:0">
-  <div class="ph full rv zoom" style="filter:none"><img src="assets/1.jpg" alt="Emanuel y Nancy"></div>
+  <div class="ph full rv zoom" style="filter:none"><img src="assets/1.jpg" alt="Emmanuel y Nancy"></div>
 </section>
 
 <section>
@@ -309,7 +298,7 @@ section,.hero,footer{overflow-x:clip}
     <div class="box rv">
       <h2 style="font-size:2.2rem">Buenos deseos</h2>
       <p style="text-align:center;margin:10px 0 0">Déjanos un mensaje para recordar este día por siempre.</p>
-      <div class="fg"><textarea id="wt" rows="3" placeholder="Con cariño para Emanuel y Nancy…"></textarea></div>
+      <div class="fg"><textarea id="wt" rows="3" placeholder="Con cariño para Emmanuel y Nancy…"></textarea></div>
       <button class="btn ghost" style="width:100%" onclick="sendWishes()"><i class="fa-solid fa-paper-plane"></i> Enviar mensaje</button>
     </div>
   </div>
@@ -320,7 +309,7 @@ section,.hero,footer{overflow-x:clip}
 
 <script>
 const WA="525642835531", $=id=>document.getElementById(id);
-const EVENT=new Date("2027-02-07T14:00:00-06:00");
+const EVENT=new Date("2027-02-07T15:00:00-06:00");
 
 /* LISTA DE INVITADOS · formato  id: ["Nombre / Familia", pases]
    Link: ?id=N   (si no hay id válido, se muestra el formulario genérico) */
@@ -348,7 +337,7 @@ function openInv(){
 function startHero(){
   const n=$('names');
   const word=(t,s)=>[...t].map((c,i)=>`<span class="ch" style="--i:${i};--s:${s}s">${c===' '?'&nbsp;':c}</span>`).join('');
-  n.innerHTML=`<span style="display:block">${word('Emanuel',.4)}</span><span class="amp"><span class="ch" style="--i:0;--s:1s">&amp;</span></span><span style="display:block">${word('Nancy',1.1)}</span>`;
+  n.innerHTML=`<span style="display:block">${word('Emmanuel',.4)}</span><span class="amp"><span class="ch" style="--i:0;--s:1s">&amp;</span></span><span style="display:block">${word('Nancy',1.1)}</span>`;
   document.querySelectorAll('[data-hero]').forEach(e=>setTimeout(()=>e.classList.add('in'),50));
 }
 
@@ -398,34 +387,27 @@ function sendRSVP(){
     const v=$('pc').value;
     if(v===''){alert('Selecciona cuántas personas asistirán.');return}
     const c=parseInt(v,10);
-    msg=`¡Hola! Somos *${GUEST.name}* (pase No. ${GUEST.id}) y esta es nuestra confirmación para la boda de Emanuel y Nancy:\n\n`;
+    msg=`¡Hola! Somos *${GUEST.name}* (pase No. ${GUEST.id}) y esta es nuestra confirmación para la boda de Emmanuel y Nancy:\n\n`;
     if(c>0)msg+=`✅ *Asistirán con gusto:* ${c} de ${GUEST.pases} ${GUEST.pases===1?'lugar reservado':'lugares reservados'}`;
     else msg+=`❌ *Lamentablemente no podremos asistir.*`;
   }else{
     const n=$('rn').value.trim(),a=$('ra').value;
     if(!n||!a){alert('Escribe tu nombre y selecciona tu respuesta.');return}
-    msg=`Hola, soy *${n}*.\n\nConfirmo mi respuesta a la boda de Emanuel y Nancy: *${a}*`;
+    msg=`Hola, soy *${n}*.\n\nConfirmo mi respuesta a la boda de Emmanuel y Nancy: *${a}*`;
   }
   open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 function sendWishes(){
   const w=$('wt').value.trim();if(!w){alert('Escribe un mensaje primero.');return}
   const from=GUEST?`Les escribe *${GUEST.name}* (pase No. ${GUEST.id}).\n\n`:'';
-  open(`https://wa.me/${WA}?text=${encodeURIComponent(`¡Hola Emanuel y Nancy! ${from}Les dejo este mensaje:\n\n"${w}"`)}`,'_blank');
+  open(`https://wa.me/${WA}?text=${encodeURIComponent(`¡Hola Emmanuel y Nancy! ${from}Les dejo este mensaje:\n\n"${w}"`)}`,'_blank');
 }
 
-function copyTxt(id,btn){
-  const t=$(id).textContent.trim(),orig=btn.innerHTML;
-  const done=()=>{btn.innerHTML='<i class="fa-solid fa-check"></i> Copiado';setTimeout(()=>btn.innerHTML=orig,1800)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{})}
-  else{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}x.remove()}
-}
-
-/* Archivo de calendario (14:00 CDMX = 20:00 UTC) */
+/* Archivo de calendario (15:00 CDMX = 21:00 UTC) */
 function ics(){
-  const c=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Emanuel y Nancy//ES\nBEGIN:VEVENT\nUID:boda-2027@invytia\nDTSTAMP:20261203T000000Z\nDTSTART:20270207T200000Z\nDTEND:20270208T020000Z\nSUMMARY:Boda de Emanuel y Nancy\nLOCATION:NOMBRE DEL NUEVO LUGAR\nDESCRIPTION:Recepción 2:00 p.m.\\, ceremonia 2:30 p.m.\\, banquete 3:00 p.m.\\, música y celebración 4:30 p.m.\nEND:VEVENT\nEND:VCALENDAR`;
+  const c=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Emmanuel y Nancy//ES\nBEGIN:VEVENT\nUID:boda-2027@invytia\nDTSTAMP:20261230T000000Z\nDTSTART:20270207T210000Z\nDTEND:20270208T050000Z\nSUMMARY:Boda de Emmanuel y Nancy\nLOCATION:https://maps.app.goo.gl/Q5S7poeo4Dtgjjn47\nDESCRIPTION:Recepción 3:00 p.m.\\, ceremonia 3:30 p.m.\\, banquete 4:00 p.m.\\, música y celebración 7:30 p.m.\nEND:VEVENT\nEND:VCALENDAR`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar;charset=utf-8'}));
-  a.download='Boda_Emanuel_y_Nancy.ics';document.body.appendChild(a);a.click();a.remove();
+  a.download='Boda_Emmanuel_y_Nancy.ics';document.body.appendChild(a);a.click();a.remove();
 }
 </script>
 </body>
