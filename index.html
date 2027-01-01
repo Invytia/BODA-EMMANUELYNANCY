@@ -116,8 +116,22 @@ section{padding:110px 0}
 .fg label{display:block;font:400 .7rem var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px}
 .fg input,.fg select,.fg textarea{width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--l);font:1.25rem var(--serif);color:var(--k);background:transparent;outline:0;border-radius:0}
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--k)}
-.pass{text-align:center;padding-bottom:24px;margin-bottom:24px;border-bottom:1px dashed var(--g)}
-.pass h3{font-size:2rem;margin:6px 0}.pass b{font-size:1.6rem}
+/* Pase nominal */
+#pass{display:none;margin-top:100px}
+#pass.on{display:block}
+.tk{position:relative;overflow:hidden;max-width:520px;margin:44px auto 0;background:var(--w);color:var(--k);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.tk::before{content:"";position:absolute;inset:10px;border:1px solid var(--l);pointer-events:none}
+.dark .tk .sans{color:var(--g)}
+.tk-top{padding:52px 34px 40px}
+.tk-c{font-size:1.5rem;line-height:1.2;margin-bottom:30px}
+.tk-c i{color:var(--g);padding:0 .15em}
+.tk h3{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.12;margin-top:14px;text-wrap:balance;overflow-wrap:anywhere}
+.tk-cut{position:relative;height:0;border-top:1px dashed var(--g);margin:0 26px}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--k)}
+.tk-cut::before{left:-39px}.tk-cut::after{right:-39px}
+.tk-b{padding:34px 34px 46px}
+.tk-b b{display:block;font:300 4.6rem/1 var(--serif);margin:10px 0 4px}
+.tk-n{font-style:italic;font-size:1.2rem;line-height:1.4;margin-top:20px;color:#5a3a3a}
 .dl{font:400 .66rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-align:center;margin-top:22px;color:var(--g)}
 footer{padding:50px 20px;text-align:center;background:var(--k);color:#fff}
 footer p{font:400 .6rem var(--sans);letter-spacing:.5em;text-transform:uppercase}
@@ -269,6 +283,24 @@ section,.hero,footer{overflow-x:clip}
 
 <section class="dark" style="padding-top:0">
   <div class="ph full rv zoom" style="filter:none"><img src="assets/1.jpg" alt="Emmanuel y Nancy"></div>
+  <!-- Pase nominal: solo aparece con un link ?id=N válido -->
+  <div class="wrap" id="pass">
+    <h2 class="rv">Tu pase</h2>
+    <div class="tk rv" style="--d:.15s">
+      <div class="tk-top">
+        <p class="tk-c">Emmanuel <i>&amp;</i> Nancy</p>
+        <p class="sans">Pase personal para</p>
+        <h3 id="gname"></h3>
+      </div>
+      <div class="tk-cut"></div>
+      <div class="tk-b">
+        <p class="sans" id="glabel">Lugares reservados</p>
+        <b id="gpass"></b>
+        <p class="sans">Pase No. <span id="gnum"></span></p>
+        <p class="tk-n">Los boletos son únicos e intransferibles.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -276,12 +308,6 @@ section,.hero,footer{overflow-x:clip}
     <div class="box rv">
       <h2>Confirmar asistencia</h2>
       <div class="rule"></div>
-      <div class="pass" id="pass" style="display:none">
-        <p class="sans" style="color:var(--g)">Pase personal</p>
-        <h3 id="gname"></h3>
-        <p>Lugares reservados: <b id="gpass"></b></p>
-        <p style="font-size:1.1rem;color:var(--g);font-style:italic;margin-top:10px">Los boletos son únicos e intransferibles.</p>
-      </div>
       <form id="rsvp" onsubmit="return false">
         <div id="generic">
           <div class="fg"><label for="rn">Nombre completo</label><input id="rn" type="text" autocomplete="name" placeholder="Escribe tu nombre"></div>
@@ -289,10 +315,10 @@ section,.hero,footer{overflow-x:clip}
             <select id="ra"><option value="">Selecciona una opción</option><option value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option><option value="Lamento no poder acompañarlos">Lamento no poder acompañarlos</option></select></div>
         </div>
         <div id="pcount" style="display:none">
-          <div class="fg"><label for="pc">¿Cuántas personas asistirán?</label><select id="pc"></select></div>
+          <div class="fg"><label for="pc" id="pclabel">¿Cuántas personas asistirán?</label><select id="pc"></select></div>
         </div>
         <button class="btn" style="width:100%;margin-top:26px" onclick="sendRSVP()"><i class="fa-brands fa-whatsapp" style="font-size:1.1rem"></i> Confirmar por WhatsApp</button>
-        <p class="dl">Confirma antes del 4 de enero</p>
+        <p class="dl">Confirma hasta el 8 de enero</p>
       </form>
     </div>
     <div class="box rv">
@@ -314,7 +340,53 @@ const EVENT=new Date("2027-02-07T15:00:00-06:00");
 /* LISTA DE INVITADOS · formato  id: ["Nombre / Familia", pases]
    Link: ?id=N   (si no hay id válido, se muestra el formulario genérico) */
 const GUESTS={
-  // 1:["Familia Ejemplo", 4],
+  1:["Abel González", 6],
+  2:["Ruben González", 2],
+  3:["Martin Panchi", 4],
+  4:["Pablo Reyes", 3],
+  5:["Vania Reyes Gonzáles", 1],
+  6:["Liz González", 2],
+  7:["Isaías Rivera", 6],
+  8:["Veronica", 2],
+  9:["Pastor Meyo Limon", 2],
+  10:["Fernanda", 1],
+  11:["Alejandra Robles", 1],
+  12:["Heriberto", 2],
+  13:["Edgar Hernandez", 2],
+  14:["Angélica Villegas Torres", 4],
+  15:["Mariana Valdés", 1],
+  16:["Héctor Pérez", 1],
+  17:["Efraín Pérez Gaona", 1],
+  18:["María de la Paz Torres Trejo", 1],
+  19:["Carlos López Flores", 2],
+  20:["Carlos Martínez Torres", 2],
+  21:["Iván Martínez Torres", 2],
+  22:["Ricardo López Romero", 2],
+  23:["Alejandra Gaona Torres", 4],
+  24:["Gabriel López Romero", 2],
+  25:["Carmen López Romero", 5],
+  26:["Carlos López Romero", 2],
+  27:["José Martínez", 2],
+  28:["Teresa Torres Trejo", 1],
+  29:["Claudia Gaona Torres", 2],
+  30:["Daniel Chávez", 2],
+  31:["Silvestre Hinojosa", 3],
+  32:["Dan", 1],
+  33:["Isaías Alejandro Reyes", 1],
+  34:["Daniel Ortega", 2],
+  35:["Hugo Peng Wu", 3],
+  36:["Israel Díaz", 2],
+  37:["Raúl Ramos", 1],
+  38:["Samuel Lara", 1],
+  39:["Victoria Montero", 2],
+  40:["Sebastián Molina", 1],
+  41:["Alan Dehesa Robledo", 1],
+  42:["Javier Ortega", 1],
+  43:["Javier Ramírez", 1],
+  44:["Tonatiuh", 1],
+  45:["Carlos Zamarrón", 2],
+  46:["Miguel Angel Lopez Romero", 1],
+  47:["Dylan Soto", 2],
 };
 
 const enter=$('enter');
@@ -365,9 +437,11 @@ let GUEST=null;
   const g=/^\d+$/.test(rawId)?GUESTS[String(parseInt(rawId,10))]:null;
   if(!g)return;
   GUEST={id:String(parseInt(rawId,10)),name:g[0],pases:g[1]};
-  $('pass').style.display='block';
+  $('pass').classList.add('on');
   $('gname').textContent=GUEST.name;
   $('gpass').textContent=GUEST.pases;
+  $('gnum').textContent=GUEST.id;
+  if(GUEST.pases===1){$('glabel').textContent='Lugar reservado';$('pclabel').textContent='Respuesta'}
   $('generic').style.display='none';
   $('pcount').style.display='block';
   const n=GUEST.pases;
@@ -385,11 +459,11 @@ function sendRSVP(){
   let msg;
   if(GUEST){
     const v=$('pc').value;
-    if(v===''){alert('Selecciona cuántas personas asistirán.');return}
+    if(v===''){alert(GUEST.pases===1?'Selecciona tu respuesta.':'Selecciona cuántas personas asistirán.');return}
     const c=parseInt(v,10);
-    msg=`¡Hola! Somos *${GUEST.name}* (pase No. ${GUEST.id}) y esta es nuestra confirmación para la boda de Emmanuel y Nancy:\n\n`;
+    msg=`¡Hola! Les escribe *${GUEST.name}* (pase No. ${GUEST.id}). Esta es mi confirmación para la boda de Emmanuel y Nancy:\n\n`;
     if(c>0)msg+=`✅ *Asistirán con gusto:* ${c} de ${GUEST.pases} ${GUEST.pases===1?'lugar reservado':'lugares reservados'}`;
-    else msg+=`❌ *Lamentablemente no podremos asistir.*`;
+    else msg+=`❌ *Lamentablemente no ${GUEST.pases===1?'podré':'podremos'} asistir.*`;
   }else{
     const n=$('rn').value.trim(),a=$('ra').value;
     if(!n||!a){alert('Escribe tu nombre y selecciona tu respuesta.');return}
